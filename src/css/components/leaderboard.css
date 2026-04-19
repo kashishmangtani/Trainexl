@@ -1,0 +1,162 @@
+/* ============================================================
+   Trenning — Leaderboard Component
+   ============================================================ */
+
+.leaderboard-card {
+  background-color: var(--color-bg-primary);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  padding: var(--space-5);
+}
+
+.leaderboard-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-5);
+}
+
+.leaderboard-header h3 {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+}
+
+.leaderboard-header .info-icon {
+  width: 16px;
+  height: 16px;
+  color: var(--color-text-tertiary);
+}
+
+/* ── Leaderboard List ──────────────────────────────────────── */
+.leaderboard-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.leaderboard-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) 0;
+  transition: background-color var(--transition-fast);
+  border-radius: var(--radius-lg);
+}
+
+.leaderboard-rank {
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-secondary);
+  min-width: 28px;
+}
+
+.leaderboard-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  flex-shrink: 0;
+  background-color: var(--color-bg-tertiary);
+}
+
+.leaderboard-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.leaderboard-user {
+  flex: 1;
+  min-width: 0;
+}
+
+.leaderboard-name {
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.leaderboard-role {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-secondary);
+}
+
+.leaderboard-points {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-amber);
+  flex-shrink: 0;
+}
+
+.leaderboard-points .points-icon {
+  width: 16px;
+  height: 16px;
+}
+
+.leaderboard-footer {
+  margin-top: var(--space-4);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-border-subtle);
+  text-align: center;
+}
+
+.leaderboard-footer a {
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-primary);
+}
+
+/* ── Responsive: 768px ─────────────────────────────────────── */
+@media (max-width: 768px) {
+  .leaderboard-card {
+    padding: var(--space-4);
+  }
+
+  .leaderboard-header {
+    margin-bottom: var(--space-4);
+  }
+}
+
+/* ── Responsive: 480px ─────────────────────────────────────── */
+@media (max-width: 480px) {
+  .leaderboard-card {
+    padding: var(--space-3);
+  }
+
+  .leaderboard-avatar {
+    width: 32px;
+    height: 32px;
+  }
+
+  .leaderboard-name {
+    font-size: var(--font-size-sm);
+    max-width: 120px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .leaderboard-role {
+    font-size: 11px;
+  }
+
+  .leaderboard-points {
+    font-size: var(--font-size-sm);
+  }
+
+  .leaderboard-rank {
+    font-size: var(--font-size-sm);
+    min-width: 22px;
+  }
+
+  .leaderboard-list {
+    gap: var(--space-3);
+  }
+}

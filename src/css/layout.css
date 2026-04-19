@@ -1,0 +1,155 @@
+/* ============================================================
+   Trenning Design System — Layout & Grid
+   ============================================================ */
+
+/* ── Page Shell ────────────────────────────────────────────── */
+.page-shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: var(--color-bg-page);
+}
+
+/* ── Main Content Area ─────────────────────────────────────── */
+.main-content {
+  flex: 1;
+  padding: var(--space-8) var(--space-11);
+  max-width: 1440px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* ── Dashboard Grid ────────────────────────────────────────── */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: var(--space-6);
+  align-items: start;
+}
+
+.dashboard-main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  min-width: 0;
+}
+
+.dashboard-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  position: sticky;
+  top: calc(var(--titlebar-height) + var(--space-6));
+}
+
+/* ── Section Headers ───────────────────────────────────────── */
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-4);
+}
+
+.section-title {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.section-title .info-icon {
+  width: 16px;
+  height: 16px;
+  color: var(--color-text-tertiary);
+  cursor: help;
+}
+
+.section-link {
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-primary);
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  transition: gap var(--transition-fast);
+}
+
+.section-link:hover {
+  text-decoration: none;
+  gap: var(--space-2);
+}
+
+/* ── Card Grid (enrollment cards) ──────────────────────────── */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-6);
+}
+
+/* ── Responsive ────────────────────────────────────────────── */
+@media (max-width: 1280px) {
+  .dashboard-grid {
+    grid-template-columns: 1fr 280px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+  .dashboard-sidebar {
+    position: static;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .card-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .main-content {
+    padding: var(--space-6) var(--space-4);
+  }
+  .dashboard-sidebar {
+    grid-template-columns: 1fr;
+  }
+  .card-grid {
+    grid-template-columns: 1fr;
+  }
+  .section-title {
+    font-size: var(--font-size-base);
+  }
+  .section-link {
+    font-size: var(--font-size-sm);
+  }
+  .dashboard-main {
+    gap: var(--space-5);
+  }
+}
+
+@media (max-width: 480px) {
+  .main-content {
+    padding: var(--space-4) var(--space-3);
+  }
+  .dashboard-grid {
+    gap: var(--space-4);
+  }
+  .dashboard-main {
+    gap: var(--space-4);
+  }
+  .dashboard-sidebar {
+    gap: var(--space-4);
+  }
+  .card-grid {
+    gap: var(--space-4);
+  }
+  .section-header {
+    margin-bottom: var(--space-3);
+  }
+  .section-title {
+    font-size: var(--font-size-sm);
+  }
+}

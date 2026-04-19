@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trenning — Assessment Mode</title>
+  <link rel="stylesheet" href="css/fonts.css" />
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/reset.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/components/quiz.css" />
+</head>
+<body>
+  <div class="quiz-overlay" id="quizOverlay">
+
+    <!-- ── Header ──────────────────────────────────────────── -->
+    <div class="quiz-header">
+      <div class="quiz-header-left">
+        <button class="quiz-close-btn press-scale" id="quizClose" aria-label="Close quiz">
+          <svg viewBox="0 0 18 18" fill="none"><path d="M4 4L14 14M14 4L4 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </button>
+        <div class="quiz-timer">
+          <svg viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="7.5" stroke="currentColor" stroke-width="1.5"/><path d="M9 5V9L11.5 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          <span class="timer-label">Time left:</span>
+          <span class="timer-segment" id="timerHH">00</span>
+          <span class="timer-colon">:</span>
+          <span class="timer-segment" id="timerMM">05</span>
+          <span class="timer-colon">:</span>
+          <span class="timer-segment" id="timerSS">00</span>
+        </div>
+      </div>
+      <div class="quiz-header-right">
+        <div class="quiz-points">
+          <span class="points-dot"></span>
+          <span id="quizPointsVal">1</span>
+        </div>
+        <button class="quiz-header-btn press-scale">
+          <svg viewBox="0 0 16 16" fill="none"><rect x="2" y="2" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.3"/><rect x="9" y="2" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.3"/><rect x="2" y="9" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.3"/><rect x="9" y="9" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.3"/></svg>
+          <span>Quiz Nav</span>
+        </button>
+        <button class="quiz-header-btn press-scale">
+          <svg viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.3"/><path d="M8 5V8L10 9.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+          <span>Focus Mode</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- ── Body ────────────────────────────────────────────── -->
+    <div class="quiz-body">
+      <div class="quiz-body-inner">
+
+        <!-- ════ Question 1: MCQ Grid (multi-select, font cards) ════ -->
+        <div class="question-container is-active" data-question="0">
+          <div class="question-meta">
+            <span class="question-badge">?</span>
+            <span class="question-number">Question 6 of 30</span>
+          </div>
+          <h2 class="question-title">Which of the following is included in serif typefaces?<span class="required">*</span></h2>
+          <p class="question-instruction">Select all correct answer! (Answer can more than one)</p>
+
+          <div class="quiz-options-grid">
+            <div class="quiz-option-card" data-value="playfair" tabindex="0">
+              <div class="quiz-option-card-image" style="font-family:'Playfair Display',Georgia,serif;">Font</div>
+              <div class="quiz-option-card-label">Playfair Display</div>
+              <div class="quiz-option-check"><svg viewBox="0 0 14 14" fill="none"><path d="M3 7L6 10L11 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            </div>
+            <div class="quiz-option-card" data-value="dm-serif" tabindex="0">
+              <div class="quiz-option-card-image" style="font-family:'DM Serif Display',Georgia,serif;">Font</div>
+              <div class="quiz-option-card-label">DM Serif Display</div>
+              <div class="quiz-option-check"><svg viewBox="0 0 14 14" fill="none"><path d="M3 7L6 10L11 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            </div>
+            <div class="quiz-option-card" data-value="josefin" tabindex="0">
+              <div class="quiz-option-card-image" style="font-family:'Josefin Sans',sans-serif;">Font</div>
+              <div class="quiz-option-card-label">Josefin Sans</div>
+              <div class="quiz-option-check"><svg viewBox="0 0 14 14" fill="none"><path d="M3 7L6 10L11 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            </div>
+            <div class="quiz-option-card" data-value="red-hat" tabindex="0">
+              <div class="quiz-option-card-image" style="font-family:'Red Hat Display',sans-serif;">Font</div>
+              <div class="quiz-option-card-label">Red Hat Display</div>
+              <div class="quiz-option-check"><svg viewBox="0 0 14 14" fill="none"><path d="M3 7L6 10L11 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            </div>
+            <div class="quiz-option-card" data-value="quattrocento" tabindex="0">
+              <div class="quiz-option-card-image" style="font-family:'Quattrocento',serif;">Font</div>
+              <div class="quiz-option-card-label">Quattrocento</div>
+              <div class="quiz-option-check"><svg viewBox="0 0 14 14" fill="none"><path d="M3 7L6 10L11 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            </div>
+            <div class="quiz-option-card" data-value="abril" tabindex="0">
+              <div class="quiz-option-card-image" style="font-family:'Abril Fatface',cursive;">Font</div>
+              <div class="quiz-option-card-label">Abril Fatface</div>
+              <div class="quiz-option-check"><svg viewBox="0 0 14 14" fill="none"><path d="M3 7L6 10L11 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ════ Question 2: MCQ Radio + Image ════ -->
+        <div class="question-container" data-question="1">
+          <div class="question-meta">
+            <span class="question-badge">?</span>
+            <span class="question-number">Question 7 of 20</span>
+          </div>
+          <h2 class="question-title">Which of the following is NOT a key principle of responsive design?</h2>
+          <p class="question-instruction">Select the correct answer</p>
+
+          <div class="quiz-mcq-layout">
+            <div class="quiz-radio-list">
+              <div class="quiz-radio-option" data-value="fluid-grids" tabindex="0">
+                <div class="quiz-radio-circle"></div>
+                <span class="quiz-radio-label">Fluid Grids</span>
+              </div>
+              <div class="quiz-radio-option" data-value="flexible-images" tabindex="0">
+                <div class="quiz-radio-circle"></div>
+                <span class="quiz-radio-label">Flexible Images</span>
+              </div>
+              <div class="quiz-radio-option" data-value="fixed-layouts" tabindex="0">
+                <div class="quiz-radio-circle"></div>
+                <span class="quiz-radio-label">Fixed Layouts</span>
+              </div>
+              <div class="quiz-radio-option" data-value="scalable-typography" tabindex="0">
+                <div class="quiz-radio-circle"></div>
+                <span class="quiz-radio-label">Scalable Typography</span>
+              </div>
+            </div>
+            <div class="quiz-question-image">
+              <svg viewBox="0 0 400 300" fill="none">
+                <rect width="400" height="300" rx="12" fill="#E5E7EB"/>
+                <rect x="30" y="20" width="160" height="200" rx="8" fill="white" stroke="#D1D5DB" stroke-width="1"/>
+                <rect x="40" y="30" width="60" height="6" rx="3" fill="#6466E9" opacity="0.5"/>
+                <rect x="40" y="44" width="130" height="4" rx="2" fill="#E5E7EB"/>
+                <rect x="40" y="54" width="110" height="4" rx="2" fill="#E5E7EB"/>
+                <rect x="40" y="68" width="50" height="30" rx="4" fill="#bfdbfe"/>
+                <rect x="96" y="68" width="50" height="30" rx="4" fill="#bfdbfe"/>
+                <rect x="40" y="106" width="130" height="4" rx="2" fill="#E5E7EB"/>
+                <rect x="40" y="116" width="100" height="4" rx="2" fill="#E5E7EB"/>
+                <rect x="210" y="30" width="160" height="240" rx="8" fill="white" stroke="#D1D5DB" stroke-width="1"/>
+                <rect x="220" y="40" width="80" height="6" rx="3" fill="#6466E9" opacity="0.5"/>
+                <rect x="220" y="54" width="140" height="4" rx="2" fill="#E5E7EB"/>
+                <rect x="220" y="64" width="140" height="80" rx="6" fill="#bfdbfe" opacity="0.5"/>
+                <rect x="220" y="152" width="120" height="4" rx="2" fill="#E5E7EB"/>
+                <rect x="220" y="162" width="100" height="4" rx="2" fill="#E5E7EB"/>
+                <rect x="220" y="180" width="60" height="20" rx="4" fill="#6466E9" opacity="0.3"/>
+                <rect x="30" y="240" width="80" height="40" rx="6" fill="#E5E7EB" opacity="0.5"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- ════ Question 3: Fill in the Blank (drag & drop) ════ -->
+        <div class="question-container" data-question="2">
+          <div class="question-meta">
+            <span class="question-badge">?</span>
+            <span class="question-number">Question 8 of 20</span>
+          </div>
+          <p class="quiz-fill-instruction">Drag and drop these tiles below to the blank correct answer above</p>
+          <div class="quiz-fill-sentence">
+            To align text to the left we use <span class="fill-blank" data-slot="0"></span> &amp; to align the text in the middle we use <span class="fill-blank" data-slot="1"></span>
+          </div>
+          <div class="quiz-drag-tiles">
+            <div class="quiz-drag-tile" data-tile="Align Left" tabindex="0">
+              <svg class="drag-handle" viewBox="0 0 16 16" fill="none"><circle cx="5" cy="4" r="1.5" fill="currentColor"/><circle cx="11" cy="4" r="1.5" fill="currentColor"/><circle cx="5" cy="8" r="1.5" fill="currentColor"/><circle cx="11" cy="8" r="1.5" fill="currentColor"/><circle cx="5" cy="12" r="1.5" fill="currentColor"/><circle cx="11" cy="12" r="1.5" fill="currentColor"/></svg>
+              Align Left
+            </div>
+            <div class="quiz-drag-tile" data-tile="Align Horizontal Centers" tabindex="0">
+              <svg class="drag-handle" viewBox="0 0 16 16" fill="none"><circle cx="5" cy="4" r="1.5" fill="currentColor"/><circle cx="11" cy="4" r="1.5" fill="currentColor"/><circle cx="5" cy="8" r="1.5" fill="currentColor"/><circle cx="11" cy="8" r="1.5" fill="currentColor"/><circle cx="5" cy="12" r="1.5" fill="currentColor"/><circle cx="11" cy="12" r="1.5" fill="currentColor"/></svg>
+              Align Horizontal Centers
+            </div>
+            <div class="quiz-drag-tile" data-tile="Align Right" tabindex="0">
+              <svg class="drag-handle" viewBox="0 0 16 16" fill="none"><circle cx="5" cy="4" r="1.5" fill="currentColor"/><circle cx="11" cy="4" r="1.5" fill="currentColor"/><circle cx="5" cy="8" r="1.5" fill="currentColor"/><circle cx="11" cy="8" r="1.5" fill="currentColor"/><circle cx="5" cy="12" r="1.5" fill="currentColor"/><circle cx="11" cy="12" r="1.5" fill="currentColor"/></svg>
+              Align Right
+            </div>
+            <div class="quiz-drag-tile" data-tile="Align Top" tabindex="0">
+              <svg class="drag-handle" viewBox="0 0 16 16" fill="none"><circle cx="5" cy="4" r="1.5" fill="currentColor"/><circle cx="11" cy="4" r="1.5" fill="currentColor"/><circle cx="5" cy="8" r="1.5" fill="currentColor"/><circle cx="11" cy="8" r="1.5" fill="currentColor"/><circle cx="5" cy="12" r="1.5" fill="currentColor"/><circle cx="11" cy="12" r="1.5" fill="currentColor"/></svg>
+              Align Top
+            </div>
+            <div class="quiz-drag-tile" data-tile="Align Vertical Centers" tabindex="0">
+              <svg class="drag-handle" viewBox="0 0 16 16" fill="none"><circle cx="5" cy="4" r="1.5" fill="currentColor"/><circle cx="11" cy="4" r="1.5" fill="currentColor"/><circle cx="5" cy="8" r="1.5" fill="currentColor"/><circle cx="11" cy="8" r="1.5" fill="currentColor"/><circle cx="5" cy="12" r="1.5" fill="currentColor"/><circle cx="11" cy="12" r="1.5" fill="currentColor"/></svg>
+              Align Vertical Centers
+            </div>
+            <div class="quiz-drag-tile" data-tile="Align Bottom" tabindex="0">
+              <svg class="drag-handle" viewBox="0 0 16 16" fill="none"><circle cx="5" cy="4" r="1.5" fill="currentColor"/><circle cx="11" cy="4" r="1.5" fill="currentColor"/><circle cx="5" cy="8" r="1.5" fill="currentColor"/><circle cx="11" cy="8" r="1.5" fill="currentColor"/><circle cx="5" cy="12" r="1.5" fill="currentColor"/><circle cx="11" cy="12" r="1.5" fill="currentColor"/></svg>
+              Align Bottom
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ── Footer ──────────────────────────────────────────── -->
+    <div class="quiz-footer">
+      <div class="quiz-footer-main">
+        <button class="quiz-btn-prev press-scale" id="quizPrev">Previous</button>
+        <button class="quiz-btn-continue press-scale" id="quizNext">Continue</button>
+        <span class="quiz-shortcut-hint">Press <kbd>Cmd &#8984;</kbd> + <kbd>Enter &#x23CE;</kbd></span>
+      </div>
+      <div class="quiz-unsure">
+        <input type="checkbox" id="quizUnsure" />
+        <label for="quizUnsure">I'm not sure about the answer yet.</label>
+      </div>
+      <div class="quiz-report">
+        Have an issue with this question?
+        <a href="#">
+          <svg viewBox="0 0 16 16" fill="none"><rect x="2" y="2" width="12" height="12" rx="2" stroke="currentColor" stroke-width="1.2"/><path d="M6 6H10M6 8H10M6 10H8" stroke="currentColor" stroke-width="1" stroke-linecap="round"/></svg>
+          Report An Issue
+        </a>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="js/quiz.js"></script>
+</body>
+</html>

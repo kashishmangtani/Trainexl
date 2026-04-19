@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trenning — Course Detail</title>
+
+  <!-- Design System CSS -->
+  <link rel="stylesheet" href="css/fonts.css" />
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/reset.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+
+  <!-- Component CSS -->
+  <link rel="stylesheet" href="css/components/navbar.css" />
+  <link rel="stylesheet" href="css/components/cards.css" />
+  <link rel="stylesheet" href="css/components/course-detail.css" />
+  <link rel="stylesheet" href="css/components/chapter-viewer.css" />
+  <link rel="stylesheet" href="css/components/search-modal.css" />
+</head>
+<body>
+  <div class="page-shell">
+
+    <!-- ================================================================
+         TOP NAVIGATION BAR
+         ================================================================ -->
+    <div class="navbar-wrapper">
+      <header class="top-navbar">
+        <div class="navbar-left">
+          <a href="/" class="navbar-logo" aria-label="Trenning Home">
+            <svg class="navbar-logo-icon" viewBox="0 0 28 28" fill="none">
+              <path d="M6 4H22L14 28L6 4Z" fill="#6466E9"/>
+              <path d="M6 4H22L18 16H10L6 4Z" fill="#584CE1"/>
+              <path d="M10 8H18L16 14H12L10 8Z" fill="#7C7EF5"/>
+              <path d="M14 4L18 16L14 28L10 16L14 4Z" fill="white" opacity="0.25"/>
+            </svg>
+            <span class="navbar-logo-text">trenning</span>
+          </a>
+
+          <button class="ask-ai-btn press-scale" id="askAiBtn" aria-label="Ask AI">
+            <svg class="ai-sparkle" viewBox="0 0 16 16" fill="none">
+              <path d="M8 1L9.5 5.5L14 7L9.5 8.5L8 13L6.5 8.5L2 7L6.5 5.5L8 1Z" fill="#6466E9"/>
+              <path d="M12.5 1L13.25 3L15 3.75L13.25 4.5L12.5 6.5L11.75 4.5L10 3.75L11.75 3L12.5 1Z" fill="#F3B33E" opacity="0.7"/>
+            </svg>
+            Ask AI
+          </button>
+
+          <button class="navbar-search" id="searchTrigger" aria-label="Open Search">
+            <svg class="navbar-search-icon" viewBox="0 0 16 16" fill="none">
+              <circle cx="7" cy="7" r="5.5" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M11 11L14 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+            <span class="navbar-search-text">Search...</span>
+            <span class="navbar-search-btn" aria-hidden="true">
+              <svg viewBox="0 0 16 16" fill="none" width="14" height="14">
+                <circle cx="7" cy="7" r="4.5" stroke="white" stroke-width="1.5"/>
+                <path d="M10.5 10.5L13 13" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </span>
+          </button>
+        </div>
+
+        <div class="navbar-right">
+          <div class="navbar-actions">
+            <button class="navbar-action-btn transition-colors" aria-label="Messages">
+              <svg viewBox="0 0 20 20" fill="none"><path d="M3 5C3 3.89543 3.89543 3 5 3H15C16.1046 3 17 3.89543 17 5V12C17 13.1046 16.1046 14 15 14H7L3 17V5Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <button class="navbar-action-btn transition-colors" aria-label="Notifications">
+              <svg viewBox="0 0 20 20" fill="none"><path d="M10 2C7.23858 2 5 4.23858 5 7V10L3 13H17L15 10V7C15 4.23858 12.7614 2 10 2Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 16C8 17.1046 8.89543 18 10 18C11.1046 18 12 17.1046 12 16" stroke="currentColor" stroke-width="1.5"/></svg>
+              <span class="notification-dot"></span>
+            </button>
+          </div>
+          <div class="navbar-profile" tabindex="0" role="button" aria-label="User profile menu">
+            <div class="profile-avatar">AI</div>
+            <div class="profile-info">
+              <span class="profile-name">Adit Irwan</span>
+              <span class="profile-role">Jr UI/UX Designer</span>
+            </div>
+            <svg class="profile-chevron" viewBox="0 0 16 16" fill="none"><path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <button class="navbar-hamburger" id="hamburgerBtn" aria-label="Toggle menu" aria-expanded="false">
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Sub Navigation (second row) -->
+      <nav class="sub-navbar" aria-label="Main navigation">
+        <a href="/" class="nav-link">Home</a>
+        <a href="#" class="nav-link active active-underline">My Learning</a>
+        <a href="#" class="nav-link">Catalog</a>
+        <a href="#" class="nav-link">Favorites <span class="nav-badge">1</span></a>
+      </nav>
+    </div>
+
+    <div class="mobile-nav-drawer" id="mobileNavDrawer" aria-hidden="true">
+      <nav class="mobile-nav-links">
+        <a href="/" class="mobile-nav-link">Home</a>
+        <a href="#" class="mobile-nav-link active">My Learning</a>
+        <a href="#" class="mobile-nav-link">Catalog</a>
+        <a href="#" class="mobile-nav-link">Favorites <span class="nav-badge">1</span></a>
+      </nav>
+    </div>
+
+    <!-- ================================================================
+         MAIN CONTENT — R53: Course Detail
+         ================================================================ -->
+    <main class="main-content">
+
+      <!-- Breadcrumb -->
+      <div class="breadcrumb animate-fade-in">
+        <a href="#">My Learning</a>
+        <span class="breadcrumb-sep">/</span>
+        <span class="breadcrumb-current">How to Become a Good UI/UX Designer</span>
+      </div>
+
+      <!-- Hero Section (full width, outside grid) -->
+          <section class="course-hero animate-fade-in-up">
+            <div class="course-hero-info">
+              <!-- Page Type -->
+              <div class="course-type-badge">
+                <div class="type-icon icon-page">
+                  <svg viewBox="0 0 16 16" fill="none"><rect x="3" y="2" width="10" height="12" rx="1.5" stroke="currentColor" stroke-width="1.2"/><path d="M6 5H10M6 7.5H10M6 10H8" stroke="currentColor" stroke-width="1" stroke-linecap="round"/></svg>
+                </div>
+                Page
+              </div>
+
+              <!-- Title -->
+              <h1 class="course-title">Heuristics: 10 Usabillity Principles To improve UI Design</h1>
+
+              <!-- Tags -->
+              <div class="course-tags">
+                <span class="tag-pill">Prototyping</span>
+                <span class="tag-pill">UI Design</span>
+                <span class="tag-pill">Wireframe</span>
+                <span class="tag-pill">User Research</span>
+              </div>
+
+              <!-- Trainer -->
+              <div class="course-trainer">
+                <svg viewBox="0 0 16 16" fill="none" width="16" height="16">
+                  <rect x="2" y="2" width="12" height="12" rx="2" stroke="currentColor" stroke-width="1.2"/>
+                  <circle cx="8" cy="6" r="2" stroke="currentColor" stroke-width="1"/>
+                  <path d="M4 13C4 11 6 10 8 10C10 10 12 11 12 13" stroke="currentColor" stroke-width="1"/>
+                </svg>
+                Trainer
+                <div class="course-trainer-avatar">
+                  <div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:white;font-weight:600;font-size:11px;">RF</div>
+                </div>
+                <span class="course-trainer-name">Raihan Fikri</span>
+              </div>
+
+              <!-- Actions -->
+              <div class="course-actions">
+                <button class="btn-get-started press-scale" onclick="window.location.href='/quiz'">Get Started</button>
+                <button class="btn-favourite press-scale">
+                  Add to favourite
+                  <svg viewBox="0 0 18 18" fill="none">
+                    <path d="M9 2.5L11.1 6.8L16 7.5L12.5 10.9L13.3 15.8L9 13.5L4.7 15.8L5.5 10.9L2 7.5L6.9 6.8L9 2.5Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- Hero Illustration -->
+            <div class="course-hero-image">
+              <svg viewBox="0 0 480 300" fill="none">
+                <rect width="480" height="300" fill="url(#heroGrad)"/>
+                <!-- Monitor/Tablet -->
+                <rect x="120" y="40" width="240" height="160" rx="12" fill="white" opacity="0.9"/>
+                <rect x="130" y="50" width="220" height="130" rx="6" fill="#EEF0FF"/>
+                <!-- UI Elements on screen -->
+                <rect x="145" y="65" width="80" height="8" rx="4" fill="#6466E9" opacity="0.6"/>
+                <rect x="145" y="82" width="120" height="5" rx="2.5" fill="#c4b5fd"/>
+                <rect x="145" y="94" width="100" height="5" rx="2.5" fill="#c4b5fd"/>
+                <rect x="145" y="110" width="60" height="24" rx="6" fill="#6466E9"/>
+                <rect x="155" y="118" width="40" height="8" rx="4" fill="white"/>
+                <!-- Play button on screen -->
+                <circle cx="300" cy="110" r="20" fill="#6466E9" opacity="0.8"/>
+                <path d="M294 100L312 110L294 120Z" fill="white"/>
+                <!-- Hand pointing -->
+                <path d="M360 140C360 140 380 120 390 115C400 110 410 115 405 125C400 135 380 150 370 160L340 190C330 200 310 200 310 190V170C310 160 320 150 330 145L360 140Z" fill="#FBBF88"/>
+                <path d="M350 145C355 140 365 135 370 140" stroke="#E8A06B" stroke-width="1.5"/>
+                <!-- Cursor dot -->
+                <circle cx="310" cy="80" r="4" fill="white"/>
+                <circle cx="310" cy="80" r="6" fill="none" stroke="white" stroke-width="1.5" opacity="0.5"/>
+                <!-- Floating elements -->
+                <rect x="80" y="200" width="100" height="60" rx="8" fill="white" opacity="0.5"/>
+                <rect x="90" y="210" width="50" height="5" rx="2.5" fill="#a78bfa"/>
+                <rect x="90" y="222" width="70" height="4" rx="2" fill="#d8b4fe"/>
+                <rect x="300" y="210" width="120" height="50" rx="8" fill="white" opacity="0.4"/>
+                <defs>
+                  <linearGradient id="heroGrad" x1="0" y1="0" x2="480" y2="300">
+                    <stop offset="0%" stop-color="#bfdbfe"/>
+                    <stop offset="50%" stop-color="#93c5fd"/>
+                    <stop offset="100%" stop-color="#60a5fa"/>
+                  </linearGradient>
+                </defs>
+              </svg>
+            </div>
+          </section>
+
+      <!-- Content + Sidebar Grid (starts after hero) -->
+      <div class="course-layout">
+        <div class="course-main">
+
+          <!-- Description -->
+          <section class="animate-fade-in-up stagger-2">
+            <p class="course-description">
+              Discover the foundations of User Interface and User Experience design, equipping yourself with essential knowledge, tools, and methodologies to create seamless and user-friendly digital experiences. This comprehensive course delves...<a href="#" class="read-more">Read more</a>
+            </p>
+          </section>
+
+          <!-- Certificate Card -->
+          <section class="certificate-card animate-fade-in-up stagger-3">
+            <div class="certificate-card-content">
+              <h3>Obtain a Career Certificate.</h3>
+              <p>Add these credentials to your LinkedIn profile, resume, or CV. Share them on social media and in your performance reviews.</p>
+            </div>
+            <div class="certificate-card-illustration">
+              <svg viewBox="0 0 180 110" fill="none">
+                <!-- Document 1 (back) -->
+                <rect x="30" y="5" width="80" height="95" rx="6" fill="white" stroke="#E5E5EA" stroke-width="1"/>
+                <rect x="40" y="18" width="35" height="4" rx="2" fill="#c4b5fd"/>
+                <rect x="40" y="28" width="55" height="3" rx="1.5" fill="#E5E5EA"/>
+                <rect x="40" y="36" width="50" height="3" rx="1.5" fill="#E5E5EA"/>
+                <rect x="40" y="44" width="40" height="3" rx="1.5" fill="#E5E5EA"/>
+                <rect x="40" y="56" width="55" height="3" rx="1.5" fill="#E5E5EA"/>
+                <rect x="40" y="64" width="45" height="3" rx="1.5" fill="#E5E5EA"/>
+                <!-- Document 2 (front, offset) -->
+                <rect x="65" y="20" width="80" height="80" rx="6" fill="white" stroke="#E5E5EA" stroke-width="1"/>
+                <rect x="75" y="32" width="30" height="4" rx="2" fill="#c4b5fd"/>
+                <rect x="75" y="42" width="55" height="3" rx="1.5" fill="#E5E5EA"/>
+                <rect x="75" y="50" width="45" height="3" rx="1.5" fill="#E5E5EA"/>
+                <rect x="75" y="58" width="50" height="3" rx="1.5" fill="#E5E5EA"/>
+                <rect x="75" y="70" width="25" height="10" rx="3" fill="#E5E5EA"/>
+                <rect x="105" y="70" width="25" height="10" rx="3" fill="#E5E5EA"/>
+                <!-- Trenning credential circle -->
+                <circle cx="152" cy="75" r="20" fill="#6466E9"/>
+                <path d="M146 75L150 79L158 71" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+          </section>
+
+          <!-- Course Content Accordion -->
+          <section class="course-content-section animate-fade-in-up stagger-4">
+            <h2>Course content</h2>
+            <p class="course-content-meta">3 section &bull; 14 chapters</p>
+
+            <div class="accordion">
+              <!-- Section 1 -->
+              <div class="accordion-item is-open">
+                <div class="accordion-header" role="button" tabindex="0" aria-expanded="true">
+                  <span class="accordion-title">Step by Step Usability Principles</span>
+                  <div class="accordion-meta">
+                    <span class="accordion-count">4 chapter</span>
+                    <svg class="accordion-chevron" viewBox="0 0 20 20" fill="none">
+                      <path d="M5 8L10 13L15 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </div>
+                </div>
+                <div class="accordion-body">
+                  <div class="accordion-body-inner">
+                    <div class="accordion-chapter">
+                      <svg viewBox="0 0 16 16" fill="none"><rect x="3" y="2" width="10" height="12" rx="1.5" stroke="currentColor" stroke-width="1.2"/><path d="M6 5H10M6 7.5H10M6 10H8" stroke="currentColor" stroke-width="1" stroke-linecap="round"/></svg>
+                      Introduction: What are the Jakob Nielsen's heuristics for interaction
+                    </div>
+                    <div class="accordion-chapter">
+                      <svg viewBox="0 0 16 16" fill="none"><rect x="3" y="2" width="10" height="12" rx="1.5" stroke="currentColor" stroke-width="1.2"/><path d="M6 5H10M6 7.5H10M6 10H8" stroke="currentColor" stroke-width="1" stroke-linecap="round"/></svg>
+                      Chapter 1: Visibility of system status
+                    </div>
+                    <div class="accordion-chapter">
+                      <svg viewBox="0 0 16 16" fill="none"><rect x="3" y="2" width="10" height="12" rx="1.5" stroke="currentColor" stroke-width="1.2"/><path d="M6 5H10M6 7.5H10M6 10H8" stroke="currentColor" stroke-width="1" stroke-linecap="round"/></svg>
+                      Chapter 2: Match between system and the real world
+                    </div>
+                    <div class="accordion-chapter">
+                      <svg viewBox="0 0 16 16" fill="none"><rect x="3" y="2" width="10" height="12" rx="1.5" stroke="currentColor" stroke-width="1.2"/><path d="M6 5H10M6 7.5H10M6 10H8" stroke="currentColor" stroke-width="1" stroke-linecap="round"/></svg>
+                      Chapter 3: User control and freedom
+                    </div>
+                    <div class="accordion-chapter">
+                      <svg viewBox="0 0 16 16" fill="none"><rect x="3" y="2" width="10" height="12" rx="1.5" stroke="currentColor" stroke-width="1.2"/><path d="M6 5H10M6 7.5H10M6 10H8" stroke="currentColor" stroke-width="1" stroke-linecap="round"/></svg>
+                      Chapter 4: Consistency and standards
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Section 2 -->
+              <div class="accordion-item">
+                <div class="accordion-header" role="button" tabindex="0" aria-expanded="false">
+                  <span class="accordion-title">Conducting a heuristic evaluation</span>
+                  <div class="accordion-meta">
+                    <span class="accordion-count">8 chapter</span>
+                    <svg class="accordion-chevron" viewBox="0 0 20 20" fill="none">
+                      <path d="M5 8L10 13L15 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </div>
+                </div>
+                <div class="accordion-body">
+                  <div class="accordion-body-inner"></div>
+                </div>
+              </div>
+
+              <!-- Section 3 -->
+              <div class="accordion-item">
+                <div class="accordion-header" role="button" tabindex="0" aria-expanded="false">
+                  <span class="accordion-title">Final Trough on UI Heuristic</span>
+                  <div class="accordion-meta">
+                    <span class="accordion-count">2 chapter</span>
+                    <svg class="accordion-chevron" viewBox="0 0 20 20" fill="none">
+                      <path d="M5 8L10 13L15 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </div>
+                </div>
+                <div class="accordion-body">
+                  <div class="accordion-body-inner"></div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+        </div>
+
+        <!-- ── Right Sidebar ─────────────────────────────────── -->
+        <aside class="course-sidebar">
+          <div class="details-card">
+            <h3>Details content</h3>
+            <div class="details-list">
+              <div class="details-item">
+                <svg viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.5"/><path d="M10 5V10L13 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                3 Hours Estimation
+              </div>
+              <div class="details-item">
+                <svg viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="8" fill="#FEF3C7"/><path d="M10 5L11.5 8.5L15.5 9L12.5 11.5L13.2 15.5L10 13.5L6.8 15.5L7.5 11.5L4.5 9L8.5 8.5L10 5Z" fill="#F3B33E"/></svg>
+                100 Points
+              </div>
+              <div class="details-item">
+                <svg viewBox="0 0 20 20" fill="none"><rect x="2" y="4" width="16" height="12" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M6 8H14M6 11H10" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+                English
+              </div>
+              <div class="details-item">
+                <svg viewBox="0 0 20 20" fill="none"><rect x="3" y="3" width="14" height="14" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M7 10L9 12L13 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                Certificate of Completion
+              </div>
+              <div class="details-item">
+                <svg viewBox="0 0 20 20" fill="none"><rect x="3" y="4" width="14" height="13" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M3 8H17" stroke="currentColor" stroke-width="1.5"/><path d="M7 2V5M13 2V5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                No due date for this content
+              </div>
+            </div>
+
+            <!-- Trainer -->
+            <div class="trainer-card">
+              <h3>Trainer</h3>
+              <div class="trainer-profile">
+                <div class="trainer-avatar">
+                  <div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:white;font-weight:600;font-size:16px;">RF</div>
+                </div>
+                <div class="trainer-info">
+                  <div class="trainer-name">Raihan Fikri</div>
+                  <div class="trainer-role">Project Manager at Fikri Studio</div>
+                </div>
+              </div>
+              <span class="trainer-badge">Content Author</span>
+            </div>
+          </div>
+        </aside>
+
+      </div>
+    </main>
+
+    <!-- ================================================================
+         SEARCH / ASK AI MODAL (same as index.html)
+         ================================================================ -->
+    <div class="search-overlay" id="searchOverlay" role="dialog" aria-modal="true" aria-label="Search or Ask AI">
+      <div class="search-modal">
+        <div class="search-input-area">
+          <svg class="search-input-icon" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/><path d="M16 16L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <input type="text" class="search-input" id="searchInput" placeholder="Search or ask AI..." autocomplete="off" spellcheck="false" />
+          <div class="search-spinner animate-spin" id="searchSpinner"></div>
+          <button class="search-ai-toggle" id="aiToggle" aria-pressed="false">
+            <svg class="ai-icon" viewBox="0 0 16 16" fill="none"><path d="M8 1L9.5 5.5L14 7L9.5 8.5L8 13L6.5 8.5L2 7L6.5 5.5L8 1Z" fill="currentColor"/></svg>
+            Ask AI
+          </button>
+        </div>
+        <div class="search-hints">
+          <div class="search-hint"><span class="hint-key"><svg viewBox="0 0 12 12" fill="none"><path d="M6 2V10M6 2L3 5M6 2L9 5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="hint-key"><svg viewBox="0 0 12 12" fill="none"><path d="M6 10V2M6 10L3 7M6 10L9 7" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span> to navigate</div>
+          <div class="search-hint"><span class="hint-key">&#x23CE;</span> to confirm</div>
+          <div class="search-hint"><span class="hint-key">esc</span> to close</div>
+        </div>
+        <div class="search-filters">
+          <button class="filter-dropdown"><svg class="filter-icon" viewBox="0 0 14 14" fill="none"><path d="M2 4H12M4 7H10M6 10H8" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg> Sort by <svg viewBox="0 0 14 14" fill="none"><path d="M4 5.5L7 8.5L10 5.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button class="filter-dropdown">All contents <svg viewBox="0 0 14 14" fill="none"><path d="M4 5.5L7 8.5L10 5.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button class="filter-dropdown">Created by <svg viewBox="0 0 14 14" fill="none"><path d="M4 5.5L7 8.5L10 5.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button class="filter-dropdown">Date <svg viewBox="0 0 14 14" fill="none"><path d="M4 5.5L7 8.5L10 5.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+        <div class="search-results" id="searchResults">
+          <div class="results-group-header">Today</div>
+          <div class="search-result-item" tabindex="-1" data-index="0"><div class="result-type-icon type-page"><svg viewBox="0 0 16 16" fill="none"><rect x="3" y="2" width="10" height="12" rx="1.5" stroke="currentColor" stroke-width="1.2"/><path d="M6 5H10M6 7.5H10M6 10H8" stroke="currentColor" stroke-width="1" stroke-linecap="round"/></svg></div><div class="result-content"><span class="result-title">Crafting Experiences: The UI/UX Designer's Toolkit</span><span class="result-type-badge badge-page">Page</span></div></div>
+          <div class="search-result-item" tabindex="-1" data-index="1"><div class="result-type-icon type-course"><svg viewBox="0 0 16 16" fill="none"><path d="M2 4L8 2L14 4L8 6L2 4Z" stroke="currentColor" stroke-width="1.2"/><path d="M4 5V10L8 12L12 10V5" stroke="currentColor" stroke-width="1.2"/></svg></div><div class="result-content"><span class="result-title">The Blueprint: UI/UX Design Essentials</span><span class="result-type-badge badge-course">Course</span></div></div>
+          <div class="search-result-item" tabindex="-1" data-index="2"><div class="result-type-icon type-quiz"><svg viewBox="0 0 16 16" fill="none"><rect x="3" y="2" width="10" height="12" rx="1.5" stroke="currentColor" stroke-width="1.2"/><path d="M7 6C7 5.44772 7.44772 5 8 5C8.55228 5 9 5.44772 9 6C9 6.55228 8.55228 7 8 7V8" stroke="currentColor" stroke-width="1" stroke-linecap="round"/><circle cx="8" cy="10" r="0.5" fill="currentColor"/></svg></div><div class="result-content"><span class="result-title">Beyond Aesthetics: Navigating UI/UX Principles</span><span class="result-type-badge badge-quiz">Quiz</span></div></div>
+        </div>
+
+        <!-- AI Responses (hidden) -->
+        <div class="ai-response animate-fade-in-up" id="aiResponseCards" style="display:none;">
+          <div class="ai-response-avatar"><svg viewBox="0 0 20 20" fill="none"><path d="M10 2L11.5 6.5L16 8L11.5 9.5L10 14L8.5 9.5L4 8L8.5 6.5L10 2Z" fill="currentColor"/><path d="M15 2L15.75 4L18 4.75L15.75 5.5L15 7.5L14.25 5.5L12 4.75L14.25 4L15 2Z" fill="currentColor" opacity="0.5"/></svg></div>
+          <div class="ai-response-body">
+            <p class="ai-response-text">Based on the past 24 hour ago, you're assigned to these contents</p>
+            <div class="ai-result-cards">
+              <div class="ai-result-card hover-lift" onclick="window.location.href='/r53'"><div class="ai-result-card-type"><div class="result-type-icon type-page"><svg viewBox="0 0 16 16" fill="none"><rect x="3" y="2" width="10" height="12" rx="1.5" stroke="currentColor" stroke-width="1.2"/><path d="M6 5H10M6 7.5H10M6 10H8" stroke="currentColor" stroke-width="1" stroke-linecap="round"/></svg></div><span>Page</span></div><div class="ai-result-card-title">The Design Alcove: A Comprehensive UI/UX Learning Resource</div></div>
+              <div class="ai-result-card hover-lift" onclick="window.location.href='/r53'"><div class="ai-result-card-type"><div class="result-type-icon type-course"><svg viewBox="0 0 16 16" fill="none"><path d="M2 4L8 2L14 4L8 6L2 4Z" stroke="currentColor" stroke-width="1.2"/><path d="M4 5V10L8 12L12 10V5" stroke="currentColor" stroke-width="1.2"/></svg></div><span>Course</span></div><div class="ai-result-card-title">User-Centric Universe: UI/UX Design Insights</div></div>
+            </div>
+            <div class="ai-response-date">10 Nov, 2023</div>
+          </div>
+        </div>
+
+        <div class="ai-response animate-fade-in-up" id="aiResponseRAG" style="display:none;">
+          <div class="ai-response-avatar"><svg viewBox="0 0 20 20" fill="none"><path d="M10 2L11.5 6.5L16 8L11.5 9.5L10 14L8.5 9.5L4 8L8.5 6.5L10 2Z" fill="currentColor"/><path d="M15 2L15.75 4L18 4.75L15.75 5.5L15 7.5L14.25 5.5L12 4.75L14.25 4L15 2Z" fill="currentColor" opacity="0.5"/></svg></div>
+          <div class="ai-response-body">
+            <div class="ai-response-long">
+              <p>UI (User Interface) and UX (User Experience) design are crucial elements in the development of digital products and services. Here are several reasons why UI/UX design is important:</p>
+              <ol>
+                <li><strong>User Satisfaction:</strong> Well-designed UI/UX leads to higher user satisfaction.</li>
+                <li><strong>Usability:</strong> A user-friendly interface reduces the learning curve.</li>
+                <li><strong>Business Success:</strong> Good UI/UX design can translate into increased customer retention.</li>
+                <li><strong>Competitive Advantage:</strong> Exceptional UI/UX can set your product apart.</li>
+              </ol>
+            </div>
+            <div class="ai-response-actions">
+              <button class="ai-action-btn press-scale" aria-label="Helpful"><svg viewBox="0 0 16 16" fill="none"><path d="M4 7V14H2V7H4ZM6 14C5.44772 14 5 13.5523 5 13V7.5L8.5 2H9.5C10.0523 2 10.5 2.44772 10.5 3V6H13.5C14.0523 6 14.5 6.44772 14.5 7L13 13C12.8333 13.5 12.5 14 12 14H6Z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg></button>
+              <button class="ai-action-btn press-scale" aria-label="Not helpful"><svg viewBox="0 0 16 16" fill="none"><path d="M12 9V2H14V9H12ZM10 2C10.5523 2 11 2.44772 11 3V8.5L7.5 14H6.5C5.94772 14 5.5 13.5523 5.5 13V10H2.5C1.94772 10 1.5 9.55228 1.5 9L3 3C3.16667 2.5 3.5 2 4 2H10Z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg></button>
+              <button class="ai-action-btn press-scale" aria-label="Copy"><svg viewBox="0 0 16 16" fill="none"><rect x="5" y="5" width="9" height="9" rx="1.5" stroke="currentColor" stroke-width="1.2"/><path d="M11 5V3.5C11 2.67157 10.3284 2 9.5 2H3.5C2.67157 2 2 2.67157 2 3.5V9.5C2 10.3284 2.67157 11 3.5 11H5" stroke="currentColor" stroke-width="1.2"/></svg></button>
+              <button class="ai-action-btn press-scale" aria-label="Regenerate"><svg viewBox="0 0 16 16" fill="none"><path d="M2 8C2 4.68629 4.68629 2 8 2C10.2091 2 12.1186 3.26324 13 5.1" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><path d="M14 8C14 11.3137 11.3137 14 8 14C5.79086 14 3.88143 12.7368 3 10.9" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><path d="M13 2V5.5H9.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 14V10.5H6.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            </div>
+            <div class="ai-response-source">
+              <div class="ai-source-label">Based on source <svg viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="6" stroke="currentColor" stroke-width="1.2"/><path d="M7 6V9.5M7 4.5V4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></div>
+              <div class="ai-source-item" onclick="window.location.reload()"><div class="result-type-icon type-page"><svg viewBox="0 0 16 16" fill="none"><rect x="3" y="2" width="10" height="12" rx="1.5" stroke="currentColor" stroke-width="1.2"/><path d="M6 5H10M6 7.5H10M6 10H8" stroke="currentColor" stroke-width="1" stroke-linecap="round"/></svg></div><span class="ai-source-title">Heuristics: 10 Usability Principles To Improve UI Design</span></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ================================================================
+         R54: CHAPTER VIEWER OVERLAY
+         ================================================================ -->
+    <div class="chapter-overlay" id="chapterOverlay">
+
+      <!-- Header -->
+      <div class="chapter-header">
+        <button class="chapter-back-btn" id="chapterBackBtn" aria-label="Go back">
+          <svg viewBox="0 0 20 20" fill="none"><path d="M13 4L7 10L13 16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="chapter-header-title">
+          <div class="type-icon" style="background-color: var(--color-type-page);">
+            <svg viewBox="0 0 16 16" fill="none"><rect x="3" y="2" width="10" height="12" rx="1.5" stroke="currentColor" stroke-width="1.2"/><path d="M6 5H10M6 7.5H10M6 10H8" stroke="currentColor" stroke-width="1" stroke-linecap="round"/></svg>
+          </div>
+          <h1>Heuristics: 10 Usability Principles To Improve UI Design</h1>
+        </div>
+        <div class="chapter-tabs">
+          <button class="chapter-tab active">Content</button>
+          <button class="chapter-tab">Discussion</button>
+          <button class="chapter-tab">File</button>
+        </div>
+        <button class="chapter-close-btn" id="chapterCloseBtn" aria-label="Close">
+          <svg viewBox="0 0 20 20" fill="none"><path d="M5 5L15 15M15 5L5 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+
+      <!-- Body -->
+      <div class="chapter-body">
+
+        <!-- Content Panel -->
+        <div class="chapter-content">
+          <div class="chapter-content-label">
+            <svg viewBox="0 0 18 18" fill="none"><rect x="3" y="2" width="12" height="14" rx="2" stroke="currentColor" stroke-width="1.3"/><path d="M7 6H11M7 9H11M7 12H9" stroke="currentColor" stroke-width="1" stroke-linecap="round"/></svg>
+            Introduction
+          </div>
+          <h2>Heuristic: 10 Usability principles to improve UI Design</h2>
+
+          <!-- Heuristics Grid Illustration -->
+          <div class="heuristics-grid">
+            <div class="heuristic-item">
+              <div class="heuristic-icon"><svg viewBox="0 0 40 40" fill="none"><rect x="4" y="8" width="32" height="22" rx="3" stroke="currentColor" stroke-width="2"/><rect x="10" y="14" width="12" height="4" rx="1" fill="currentColor" opacity="0.3"/><rect x="10" y="21" width="8" height="2" rx="1" fill="currentColor" opacity="0.2"/><path d="M28 14V24" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+              <span class="heuristic-label">Visibility of System Status</span>
+            </div>
+            <div class="heuristic-item">
+              <div class="heuristic-icon"><svg viewBox="0 0 40 40" fill="none"><rect x="8" y="4" width="24" height="32" rx="3" stroke="currentColor" stroke-width="2"/><circle cx="20" cy="16" r="5" stroke="currentColor" stroke-width="1.5"/><path d="M12 28H28" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+              <span class="heuristic-label">Match between System & Real World</span>
+            </div>
+            <div class="heuristic-item">
+              <div class="heuristic-icon"><svg viewBox="0 0 40 40" fill="none"><path d="M10 20H30" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M20 10V30" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M14 14L10 10M26 14L30 10M14 26L10 30M26 26L30 30" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+              <span class="heuristic-label">User Control & Freedom</span>
+            </div>
+            <div class="heuristic-item">
+              <div class="heuristic-icon"><svg viewBox="0 0 40 40" fill="none"><circle cx="14" cy="14" r="5" stroke="currentColor" stroke-width="2"/><path d="M14 19V26" stroke="currentColor" stroke-width="2"/><circle cx="26" cy="14" r="5" stroke="currentColor" stroke-width="2"/><path d="M26 19V26" stroke="currentColor" stroke-width="2"/><path d="M18 10L22 10M18 18L22 18" stroke="currentColor" stroke-width="1.5"/><path d="M12 32L20 28L28 32" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+              <span class="heuristic-label">Consistency & Standards</span>
+            </div>
+            <div class="heuristic-item">
+              <div class="heuristic-icon"><svg viewBox="0 0 40 40" fill="none"><rect x="6" y="10" width="28" height="6" rx="2" stroke="currentColor" stroke-width="2" stroke-dasharray="4 2"/><path d="M14 22H26" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="20" cy="30" r="4" stroke="currentColor" stroke-width="2"/><path d="M20 26V22" stroke="currentColor" stroke-width="1.5"/></svg></div>
+              <span class="heuristic-label">Error Prevention</span>
+            </div>
+            <div class="heuristic-item">
+              <div class="heuristic-icon"><svg viewBox="0 0 40 40" fill="none"><rect x="6" y="10" width="12" height="16" rx="2" stroke="currentColor" stroke-width="2"/><rect x="22" y="10" width="12" height="16" rx="2" stroke="currentColor" stroke-width="2"/><path d="M10 32H14M26 32H30" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+              <span class="heuristic-label">Recognition Rather Than Recall</span>
+            </div>
+            <div class="heuristic-item">
+              <div class="heuristic-icon"><svg viewBox="0 0 40 40" fill="none"><rect x="8" y="14" width="24" height="12" rx="2" stroke="currentColor" stroke-width="2"/><path d="M12 18H16M12 22H14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="28" cy="20" r="6" stroke="currentColor" stroke-width="1.5"/><path d="M26 20H30M28 18V22" stroke="currentColor" stroke-width="1" stroke-linecap="round"/></svg></div>
+              <span class="heuristic-label">Flexibility & Efficiency of Use</span>
+            </div>
+            <div class="heuristic-item">
+              <div class="heuristic-icon"><svg viewBox="0 0 40 40" fill="none"><circle cx="20" cy="16" r="6" stroke="currentColor" stroke-width="2"/><circle cx="14" cy="28" r="3" fill="currentColor" opacity="0.3"/><circle cx="20" cy="28" r="3" fill="currentColor" opacity="0.3"/><circle cx="26" cy="28" r="3" fill="currentColor" opacity="0.3"/><circle cx="20" cy="22" r="2" fill="currentColor" opacity="0.3"/></svg></div>
+              <span class="heuristic-label">Aesthetic & Minimalist Design</span>
+            </div>
+            <div class="heuristic-item">
+              <div class="heuristic-icon"><svg viewBox="0 0 40 40" fill="none"><path d="M10 30L20 10L30 30H10Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M20 18V24M20 27V27.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+              <span class="heuristic-label">Help Users with Errors</span>
+            </div>
+            <div class="heuristic-item">
+              <div class="heuristic-icon"><svg viewBox="0 0 40 40" fill="none"><rect x="6" y="6" width="28" height="28" rx="3" stroke="currentColor" stroke-width="2"/><path d="M12 12H20M12 18H28M12 24H24M12 30H18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+              <span class="heuristic-label">Help & Documentation</span>
+            </div>
+          </div>
+
+          <!-- Article -->
+          <div class="chapter-article">
+            <p>To work with UI means finding ways to develop interactions that allow the user to have a better experience. The UI can not be confusing, demanding, or cause stress to the visitors. Instead, user journeys should be so fluid that their navigation becomes intuitive and effortless.</p>
+            <p>Let's go through the famous Jakob Nielsen's heuristics to find out how. These principles are indispensable for designers, so keep them on your mind, put them on your walls, memorize them! They will help you verify the usability of your interface.</p>
+            <h3>What are the Jakob Nielsen's heuristics for interaction design?</h3>
+            <p>In 1990, Jakob Nielsen and Rolf Molich proposed ten guidelines to help develop UIs.</p>
+            <p>Nielsen's heuristics are general principles, meaning that they do not determine specific usability rules. Instead, the heuristics are general rules of thumb you can follow to help create more accessible, user-friendly, and intuitive digital products.</p>
+          </div>
+        </div>
+
+        <!-- Discussion Sidebar -->
+        <div class="chapter-discussion">
+          <div class="discussion-search">
+            <svg viewBox="0 0 16 16" fill="none"><circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.5"/><path d="M11 11L14 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            <input type="text" placeholder="Search..." />
+          </div>
+
+          <div class="discussion-write discussion-write-enhanced">
+            <textarea placeholder="Write discussion..."></textarea>
+            <div class="discussion-write-toolbar">
+              <button aria-label="Emoji"><svg viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="1.2"/><circle cx="6" cy="7" r="0.8" fill="currentColor"/><circle cx="10" cy="7" r="0.8" fill="currentColor"/><path d="M5.5 10C6 11 7 11.5 8 11.5C9 11.5 10 11 10.5 10" stroke="currentColor" stroke-width="1" stroke-linecap="round"/></svg></button>
+              <button aria-label="Image"><svg viewBox="0 0 16 16" fill="none"><rect x="2" y="3" width="12" height="10" rx="1.5" stroke="currentColor" stroke-width="1.2"/><circle cx="5.5" cy="6.5" r="1.5" stroke="currentColor" stroke-width="1"/><path d="M2 11L5.5 8L8 10L10.5 7.5L14 11" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+              <button aria-label="Voice"><svg viewBox="0 0 16 16" fill="none"><rect x="6" y="2" width="4" height="7" rx="2" stroke="currentColor" stroke-width="1.2"/><path d="M4 8C4 10.2091 5.79086 12 8 12C10.2091 12 12 10.2091 12 8" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><path d="M8 12V14" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg></button>
+              <button aria-label="Attach"><svg viewBox="0 0 16 16" fill="none"><path d="M7 12.5L3.5 9C2.11929 7.61929 2.11929 5.38071 3.5 4C4.88071 2.61929 7.11929 2.61929 8.5 4L12 7.5C12.8284 8.32843 12.8284 9.67157 12 10.5C11.1716 11.3284 9.82843 11.3284 9 10.5L5.5 7C5.22386 6.72386 5.22386 6.27614 5.5 6C5.77614 5.72386 6.22386 5.72386 6.5 6L10 9.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg></button>
+            </div>
+            <button class="discussion-send-btn">Send</button>
+          </div>
+
+          <!-- Post 1 -->
+          <div class="discussion-post">
+            <div class="discussion-post-title">Several sentences are confusing</div>
+            <p class="discussion-post-text">This Section, i don't understand please explain to be details. Meanwhile, in that article, the explanation is quite comprehensive</p>
+            <div class="discussion-post-actions">
+              <span class="discussion-action"><svg viewBox="0 0 14 14" fill="none"><path d="M3 6V12H1.5V6H3ZM4.5 12C4.1 12 3.7 11.6 3.7 11.2V6.5L6.5 2H7.3C7.7 2 8 2.3 8 2.7V5H10.5C10.9 5 11.2 5.3 11.2 5.7L10 11C9.9 11.4 9.5 12 9 12H4.5Z" fill="currentColor"/></svg> 12</span>
+              <span class="discussion-action"><svg viewBox="0 0 14 14" fill="none"><rect x="2" y="2" width="10" height="8" rx="1.5" stroke="currentColor" stroke-width="1.2"/><path d="M5 11L2 10V10" stroke="currentColor" stroke-width="1.2"/></svg> 1</span>
+              <span class="discussion-action"><svg viewBox="0 0 14 14" fill="none"><rect x="2" y="3" width="10" height="8" rx="1.5" stroke="currentColor" stroke-width="1.2"/><path d="M5 6L7 8L9 6" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg> 1</span>
+            </div>
+            <div class="discussion-replies">
+              <div class="discussion-replies-avatars">
+                <div class="mini-avatar" style="background:linear-gradient(135deg,#a78bfa,#6366f1);"></div>
+                <div class="mini-avatar" style="background:linear-gradient(135deg,#60a5fa,#3b82f6);"></div>
+              </div>
+              <span class="discussion-replies-text"><strong>2 Replies</strong> Last reply 32m ago</span>
+            </div>
+          </div>
+
+          <!-- Post 2 -->
+          <div class="discussion-post">
+            <div class="discussion-post-badge">
+              <svg viewBox="0 0 14 14" fill="none"><path d="M7 1L8.5 5L13 5.5L9.5 8.5L10.5 13L7 11L3.5 13L4.5 8.5L1 5.5L5.5 5L7 1Z" stroke="currentColor" stroke-width="1"/></svg>
+              Your Post
+            </div>
+            <div class="discussion-post-title">In banner Remember, not clear.</div>
+            <p class="discussion-post-text">In the banner, there should be a detailed explanation in the section below to make it clearer.</p>
+            <div class="discussion-post-actions">
+              <span class="discussion-action"><svg viewBox="0 0 14 14" fill="none"><path d="M3 6V12H1.5V6H3ZM4.5 12C4.1 12 3.7 11.6 3.7 11.2V6.5L6.5 2H7.3C7.7 2 8 2.3 8 2.7V5H10.5C10.9 5 11.2 5.3 11.2 5.7L10 11C9.9 11.4 9.5 12 9 12H4.5Z" fill="currentColor"/></svg> 3</span>
+              <span class="discussion-action"><svg viewBox="0 0 14 14" fill="none"><rect x="2" y="2" width="10" height="8" rx="1.5" stroke="currentColor" stroke-width="1.2"/><path d="M5 11L2 10V10" stroke="currentColor" stroke-width="1.2"/></svg> 1</span>
+              <span class="discussion-action"><svg viewBox="0 0 14 14" fill="none"><rect x="2" y="3" width="10" height="8" rx="1.5" stroke="currentColor" stroke-width="1.2"/><path d="M5 6L7 8L9 6" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg> 1</span>
+            </div>
+            <div class="discussion-replies">
+              <div class="discussion-replies-avatars">
+                <div class="mini-avatar" style="background:linear-gradient(135deg,#f97316,#ea580c);"></div>
+                <div class="mini-avatar" style="background:linear-gradient(135deg,#a78bfa,#6366f1);"></div>
+              </div>
+              <span class="discussion-replies-text"><strong>2 Replies</strong> Last reply 42m ago</span>
+            </div>
+          </div>
+
+          <!-- Post 3 -->
+          <div class="discussion-post">
+            <div class="discussion-post-title">It's given a video explanation on the image.</div>
+            <p class="discussion-post-text">In the example platform section, detailed explanations should be provided regarding the appearance of the next video.</p>
+            <div class="discussion-post-actions">
+              <span class="discussion-action"><svg viewBox="0 0 14 14" fill="none"><path d="M3 6V12H1.5V6H3ZM4.5 12C4.1 12 3.7 11.6 3.7 11.2V6.5L6.5 2H7.3C7.7 2 8 2.3 8 2.7V5H10.5C10.9 5 11.2 5.3 11.2 5.7L10 11C9.9 11.4 9.5 12 9 12H4.5Z" fill="currentColor"/></svg> 2</span>
+            </div>
+            <div class="discussion-replies">
+              <div class="discussion-replies-avatars">
+                <div class="mini-avatar" style="background:linear-gradient(135deg,#60a5fa,#3b82f6);"></div>
+                <div class="mini-avatar" style="background:linear-gradient(135deg,#a78bfa,#6366f1);"></div>
+              </div>
+              <span class="discussion-replies-text"><strong>2 Replies</strong> Last reply 4h ago</span>
+            </div>
+          </div>
+
+          <div class="discussion-footer">
+            <a href="#">All Discussion</a>
+          </div>
+        </div>
+
+        <!-- Content Tab Nav Panel (chapter tree) -->
+        <div class="chapter-nav-panel">
+          <div class="discussion-search">
+            <svg viewBox="0 0 16 16" fill="none"><circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.5"/><path d="M11 11L14 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            <input type="text" placeholder="Search..." />
+          </div>
+          <div class="nav-tree-item">
+            <svg viewBox="0 0 18 18" fill="none"><rect x="3" y="2" width="12" height="14" rx="2" stroke="currentColor" stroke-width="1.3"/><path d="M7 6H11M7 9H11M7 12H9" stroke="currentColor" stroke-width="1" stroke-linecap="round"/></svg>
+            <div class="nav-tree-label">
+              <small>Introduction</small>
+              <span>Heuristics: 10 Usability Principles</span>
+            </div>
+          </div>
+          <div class="nav-tree-section">
+            <svg class="tree-chevron" viewBox="0 0 16 16" fill="none"><path d="M6 4L10 8L6 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <svg class="tree-check done" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="8" fill="currentColor"/><path d="M6 9L8 11L12 7" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>Sec 1: Step by Step Usability</span>
+          </div>
+          <div class="nav-tree-section">
+            <svg class="tree-chevron" viewBox="0 0 16 16" fill="none" style="transform:rotate(90deg);"><path d="M6 4L10 8L6 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <svg class="tree-check pending" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="7.5" stroke="currentColor" stroke-width="1.5"/></svg>
+            <span>Sec 2: Conducting Evaluation</span>
+          </div>
+          <div class="nav-tree-chapter">
+            <svg viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6" fill="#64D990"/><path d="M5.5 8L7 9.5L10.5 6" stroke="white" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Ch 1: What is heuristic evaluation
+          </div>
+          <div class="nav-tree-section">
+            <svg class="tree-chevron" viewBox="0 0 16 16" fill="none"><path d="M6 4L10 8L6 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <svg class="tree-check pending" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="7.5" stroke="currentColor" stroke-width="1.5"/></svg>
+            <span>Sec 3: Final Trough</span>
+          </div>
+        </div>
+
+        <!-- File Tab Panel -->
+        <div class="chapter-file-panel">
+          <div class="discussion-search">
+            <svg viewBox="0 0 16 16" fill="none"><circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.5"/><path d="M11 11L14 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            <input type="text" placeholder="Search..." />
+          </div>
+          <div class="file-item">
+            <div class="file-icon">
+              <svg viewBox="0 0 18 18" fill="none"><rect x="3" y="2" width="12" height="14" rx="2" stroke="currentColor" stroke-width="1.3"/><path d="M7 6H11M7 9H11M7 12H9" stroke="currentColor" stroke-width="1" stroke-linecap="round"/></svg>
+            </div>
+            <div class="file-info">
+              <div class="file-name">Memorizing the provided.zip</div>
+              <div class="file-size">20.23kb</div>
+            </div>
+            <button class="file-download" aria-label="Download">
+              <svg viewBox="0 0 18 18" fill="none"><path d="M9 3V12M9 12L5 8M9 12L13 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 14H15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Footer -->
+      <div class="chapter-footer">
+        <div class="chapter-footer-left">
+          Have an issue for this content?
+          <a href="#">
+            <svg viewBox="0 0 16 16" fill="none"><rect x="2" y="2" width="12" height="12" rx="2" stroke="currentColor" stroke-width="1.2"/><path d="M5 8H11M8 5V11" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+            Report An Issue
+          </a>
+        </div>
+        <div class="chapter-footer-right">
+          <button class="btn-chapter-back press-scale" id="chapterFooterBack">Back</button>
+          <button class="btn-next-chapter press-scale">Next Chapter</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- AI Chatbot (R58) -->
+    <div class="ai-chatbot" id="aiChatbot">
+      <div class="ai-chatbot-header">
+        <button aria-label="Menu"><svg viewBox="0 0 18 18" fill="none"><path d="M3 5H15M3 9H15M3 13H15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+        <button id="chatbotClose" aria-label="Close"><svg viewBox="0 0 18 18" fill="none"><path d="M4 4L14 14M14 4L4 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+      </div>
+      <div class="ai-chatbot-body">
+        <div class="ai-chatbot-avatar">
+          <svg viewBox="0 0 32 32" fill="none"><rect x="8" y="8" width="16" height="14" rx="4" fill="white"/><circle cx="13" cy="14" r="2" fill="#1A1A2E"/><circle cx="19" cy="14" r="2" fill="#1A1A2E"/><path d="M10 20C10 20 12 23 16 23C20 23 22 20 22 20" stroke="#1A1A2E" stroke-width="1.5" stroke-linecap="round"/><rect x="12" y="4" width="2" height="5" rx="1" fill="white"/><rect x="18" y="4" width="2" height="5" rx="1" fill="white"/></svg>
+        </div>
+        <div class="ai-chatbot-greeting">
+          <h3>Hi! Ripan here, your humble AI assistant.</h3>
+          <p>How can I help you today? You can ask me anything.</p>
+        </div>
+        <div class="ai-chatbot-prompts">
+          <div class="ai-prompt-card press-scale">
+            <h4>Summarize it for me</h4>
+            <p>Ripan will summarize this material as clearly as possible.</p>
+          </div>
+          <div class="ai-prompt-card press-scale">
+            <h4>My Learning Progress</h4>
+            <p>Ripan will provide a summary of your overall learning progress and provide suggestions for your improvement.</p>
+          </div>
+          <div class="ai-prompt-card press-scale">
+            <h4>What should I learn next?</h4>
+            <p>Ripan will give you a recommendation what to learn next.</p>
+          </div>
+        </div>
+      </div>
+      <div class="ai-chatbot-input">
+        <input type="text" placeholder="Messages" />
+        <button class="mic-btn" aria-label="Voice"><svg viewBox="0 0 18 18" fill="none"><rect x="7" y="2" width="4" height="7" rx="2" stroke="currentColor" stroke-width="1.3"/><path d="M5 8C5 10.7614 6.79086 13 9 13C11.2091 13 13 10.7614 13 8" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><path d="M9 13V15" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></button>
+        <button class="send-btn" aria-label="Send"><svg viewBox="0 0 18 18" fill="none"><path d="M3 9L15 3L9 15L8 10L3 9Z" fill="currentColor"/></svg></button>
+      </div>
+      <div class="ai-chatbot-footer">
+        <svg viewBox="0 0 14 14" fill="none"><path d="M7 1L8.5 5L13 6.5L8.5 8L7 12L5.5 8L1 6.5L5.5 5L7 1Z" fill="currentColor"/></svg>
+        Powered by <strong>trenning</strong>
+      </div>
+    </div>
+
+    <!-- Help Widget -->
+    <button class="help-widget press-scale" aria-label="Help" id="helpWidget">
+      <svg viewBox="0 0 22 22" fill="none">
+        <path d="M8.5 8C8.5 6.34315 9.84315 5 11.5 5C13.1569 5 14.5 6.34315 14.5 8C14.5 9.65685 13.1569 11 11.5 11V13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        <circle cx="11.5" cy="16" r="1" fill="currentColor"/>
+      </svg>
+    </button>
+
+  </div>
+
+  <script src="js/search-modal.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    // Accordion toggle
+    document.querySelectorAll('.accordion-header').forEach(header => {
+      header.addEventListener('click', () => {
+        const item = header.parentElement;
+        const isOpen = item.classList.toggle('is-open');
+        header.setAttribute('aria-expanded', isOpen);
+      });
+      header.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          header.click();
+        }
+      });
+    });
+
+    // Chapter viewer overlay
+    const chapterOverlay = document.getElementById('chapterOverlay');
+    const chapterCloseBtn = document.getElementById('chapterCloseBtn');
+    const chapterBackBtn = document.getElementById('chapterBackBtn');
+    const chapterFooterBack = document.getElementById('chapterFooterBack');
+
+    function openChapter() {
+      chapterOverlay.classList.add('is-open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeChapter() {
+      chapterOverlay.classList.remove('is-open');
+      document.body.style.overflow = '';
+    }
+
+    // Open on chapter click
+    document.querySelectorAll('.accordion-chapter').forEach(ch => {
+      ch.addEventListener('click', openChapter);
+    });
+
+    // Close buttons
+    if (chapterCloseBtn) chapterCloseBtn.addEventListener('click', closeChapter);
+    if (chapterBackBtn) chapterBackBtn.addEventListener('click', closeChapter);
+    if (chapterFooterBack) chapterFooterBack.addEventListener('click', closeChapter);
+
+    // Next Chapter — update label and scroll to top
+    var nextChapterBtn = document.querySelector('.btn-next-chapter');
+    var chapterNames = [
+      'Introduction: What are the Jakob Nielsen\'s heuristics for interaction',
+      'Chapter 1: Visibility of system status',
+      'Chapter 2: Match between system and the real world',
+      'Chapter 3: User control and freedom',
+      'Chapter 4: Consistency and standards'
+    ];
+    var currentChapterIdx = 0;
+    if (nextChapterBtn) {
+      nextChapterBtn.addEventListener('click', function() {
+        currentChapterIdx = (currentChapterIdx + 1) % chapterNames.length;
+        var label = document.querySelector('.chapter-content-label');
+        var heading = document.querySelector('.chapter-content h2');
+        if (label) label.lastChild.textContent = ' Chapter ' + (currentChapterIdx + 1) + ' of ' + chapterNames.length;
+        if (heading) heading.textContent = chapterNames[currentChapterIdx];
+        document.querySelector('.chapter-content').scrollTop = 0;
+      });
+    }
+
+    // Close on Escape
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && chapterOverlay.classList.contains('is-open')) {
+        closeChapter();
+      }
+    });
+
+    // Tab switching — toggle right panel
+    const chapterBody = document.querySelector('.chapter-body');
+    document.querySelectorAll('.chapter-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.chapter-tab').forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+
+        // Reset all panels
+        chapterBody.classList.remove('show-panel', 'show-discussion', 'show-content-nav', 'show-file');
+
+        const tabName = tab.textContent.trim();
+        if (tabName === 'Discussion') {
+          chapterBody.classList.add('show-panel', 'show-discussion');
+        } else if (tabName === 'Content') {
+          chapterBody.classList.add('show-panel', 'show-content-nav');
+        } else if (tabName === 'File') {
+          chapterBody.classList.add('show-panel', 'show-file');
+        }
+      });
+    });
+
+    // AI Chatbot toggle from help widget
+    const helpWidget = document.getElementById('helpWidget');
+    const aiChatbot = document.getElementById('aiChatbot');
+    const chatbotClose = document.getElementById('chatbotClose');
+
+    if (helpWidget && aiChatbot) {
+      helpWidget.addEventListener('click', () => {
+        aiChatbot.classList.toggle('is-open');
+        helpWidget.style.display = aiChatbot.classList.contains('is-open') ? 'none' : '';
+      });
+    }
+
+    if (chatbotClose) {
+      chatbotClose.addEventListener('click', () => {
+        aiChatbot.classList.remove('is-open');
+        helpWidget.style.display = '';
+      });
+    }
+  </script>
+</body>
+</html>

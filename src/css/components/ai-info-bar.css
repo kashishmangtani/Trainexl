@@ -1,0 +1,103 @@
+/* ============================================================
+   Trenning — AI Info Helper Bar
+   3-column informational strip shown when AI mode is active
+   ============================================================ */
+
+.ai-info-bar {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-6);
+  padding: var(--space-5) var(--space-6);
+  background-color: var(--color-bg-primary);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  margin-bottom: var(--space-4);
+}
+
+.ai-info-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--space-2);
+}
+
+.ai-info-icon {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-bg-secondary);
+  border-radius: var(--radius-full);
+  color: var(--color-text-secondary);
+  flex-shrink: 0;
+}
+
+.ai-info-icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.ai-info-icon.icon-primary {
+  background-color: var(--color-primary-light);
+  color: var(--color-primary);
+}
+
+.ai-info-icon.icon-amber {
+  background-color: #FEF3C7;
+  color: var(--color-amber);
+}
+
+.ai-info-icon.icon-gray {
+  background-color: var(--color-bg-secondary);
+  color: var(--color-text-secondary);
+}
+
+.ai-info-text {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  line-height: var(--line-height-relaxed);
+}
+
+/* ── Responsive ────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .ai-info-bar {
+    flex-direction: column;
+    gap: var(--space-4);
+    padding: var(--space-4);
+  }
+
+  .ai-info-item {
+    flex-direction: row;
+    text-align: left;
+    gap: var(--space-3);
+  }
+
+  .ai-info-icon {
+    width: 32px;
+    height: 32px;
+  }
+
+  .ai-info-text {
+    font-size: var(--font-size-xs);
+  }
+}
+
+@media (max-width: 480px) {
+  .ai-info-bar {
+    padding: var(--space-3);
+    gap: var(--space-3);
+  }
+
+  .ai-info-icon {
+    width: 28px;
+    height: 28px;
+  }
+
+  .ai-info-icon svg {
+    width: 14px;
+    height: 14px;
+  }
+}

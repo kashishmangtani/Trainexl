@@ -1,0 +1,351 @@
+/* ============================================================
+   Trenning Design System — Animations & Micro-Interactions
+   All keyframes and animation classes in one place
+   ============================================================ */
+
+/* ── Keyframes ─────────────────────────────────────────────── */
+
+/* Fade In */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* Fade In Up — cards, sections entering viewport */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Fade In Down — dropdown, search modal */
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Fade In Scale — modal overlay entrance */
+@keyframes fadeInScale {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Fade Out Scale — modal exit */
+@keyframes fadeOutScale {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+
+/* Slide In Right — sidebar elements, list items */
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(-12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Scale Bounce — button press/release */
+@keyframes scaleBounce {
+  0%   { transform: scale(1); }
+  50%  { transform: scale(0.96); }
+  100% { transform: scale(1); }
+}
+
+/* Pulse — notification badge, live indicator */
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.5; }
+}
+
+/* Pulse Scale — attention drawing */
+@keyframes pulseScale {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.05); }
+}
+
+/* Wave Hand — greeting emoji animation */
+@keyframes waveHand {
+  0%   { transform: rotate(0deg); }
+  10%  { transform: rotate(14deg); }
+  20%  { transform: rotate(-8deg); }
+  30%  { transform: rotate(14deg); }
+  40%  { transform: rotate(-4deg); }
+  50%  { transform: rotate(10deg); }
+  60%  { transform: rotate(0deg); }
+  100% { transform: rotate(0deg); }
+}
+
+/* Shimmer — loading placeholder */
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+/* Progress Ring Draw — circular progress */
+@keyframes progressDraw {
+  from { stroke-dashoffset: var(--progress-circumference, 251); }
+  to   { stroke-dashoffset: var(--progress-offset, 0); }
+}
+
+/* Counter Up — stat number count animation */
+@keyframes counterUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Sparkle — golden glow accent */
+@keyframes sparkle {
+  0%, 100% { opacity: 1; transform: scale(1) rotate(0deg); }
+  50%      { opacity: 0.7; transform: scale(1.2) rotate(10deg); }
+}
+
+/* Backdrop Fade */
+@keyframes backdropFade {
+  from { background-color: rgba(0, 0, 0, 0); }
+  to   { background-color: rgba(0, 0, 0, 0.5); }
+}
+
+/* Backdrop Fade Out */
+@keyframes backdropFadeOut {
+  from { background-color: rgba(0, 0, 0, 0.5); }
+  to   { background-color: rgba(0, 0, 0, 0); }
+}
+
+/* Search result item stagger slide */
+@keyframes listItemEnter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Skeleton loading */
+@keyframes skeletonPulse {
+  0%   { background-color: var(--color-bg-secondary); }
+  50%  { background-color: var(--color-border-subtle); }
+  100% { background-color: var(--color-bg-secondary); }
+}
+
+/* Ring spin — loading spinner */
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* Streak fire flicker */
+@keyframes fireFlicker {
+  0%, 100% { transform: scale(1); }
+  25%      { transform: scale(1.05) rotate(-2deg); }
+  75%      { transform: scale(0.95) rotate(2deg); }
+}
+
+/* Badge pop */
+@keyframes badgePop {
+  0%   { transform: scale(0); opacity: 0; }
+  60%  { transform: scale(1.15); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* Progress bar fill */
+@keyframes progressFill {
+  from { width: 0%; }
+  to   { width: var(--progress-width, 0%); }
+}
+
+/* Tooltip appear */
+@keyframes tooltipAppear {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+/* ── Animation Utility Classes ─────────────────────────────── */
+
+.animate-fade-in {
+  animation: fadeIn var(--transition-slow) both;
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp var(--transition-slow) both;
+}
+
+.animate-fade-in-down {
+  animation: fadeInDown var(--transition-default) both;
+}
+
+.animate-fade-in-scale {
+  animation: fadeInScale var(--transition-slow) both;
+}
+
+.animate-slide-in-right {
+  animation: slideInRight var(--transition-slow) both;
+}
+
+.animate-wave {
+  display: inline-block;
+  animation: waveHand 1.8s ease-in-out;
+  transform-origin: 70% 70%;
+}
+
+.animate-wave:hover {
+  animation: waveHand 1.8s ease-in-out infinite;
+}
+
+.animate-pulse {
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.animate-sparkle {
+  animation: sparkle 2s ease-in-out infinite;
+}
+
+.animate-badge-pop {
+  animation: badgePop 400ms var(--transition-spring) both;
+}
+
+.animate-counter {
+  animation: counterUp var(--transition-slow) both;
+}
+
+.animate-skeleton {
+  animation: skeletonPulse 1.5s ease-in-out infinite;
+}
+
+.animate-spin {
+  animation: spin 1s linear infinite;
+}
+
+/* ── Stagger Delay Classes (for list items) ────────────────── */
+
+.stagger-1 { animation-delay: 50ms; }
+.stagger-2 { animation-delay: 100ms; }
+.stagger-3 { animation-delay: 150ms; }
+.stagger-4 { animation-delay: 200ms; }
+.stagger-5 { animation-delay: 250ms; }
+.stagger-6 { animation-delay: 300ms; }
+.stagger-7 { animation-delay: 350ms; }
+.stagger-8 { animation-delay: 400ms; }
+
+/* ── Hover / Interactive Micro-interactions ─────────────────── */
+
+.hover-lift {
+  transition: transform var(--transition-default), box-shadow var(--transition-default);
+}
+
+.hover-lift:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+
+.hover-scale {
+  transition: transform var(--transition-fast);
+}
+
+.hover-scale:hover {
+  transform: scale(1.02);
+}
+
+.hover-scale:active {
+  transform: scale(0.98);
+}
+
+.press-scale {
+  transition: transform var(--transition-fast);
+}
+
+.press-scale:active {
+  transform: scale(0.97);
+}
+
+/* ── Transition Utilities ──────────────────────────────────── */
+
+.transition-colors {
+  transition: color var(--transition-fast),
+              background-color var(--transition-fast),
+              border-color var(--transition-fast);
+}
+
+.transition-shadow {
+  transition: box-shadow var(--transition-default);
+}
+
+.transition-transform {
+  transition: transform var(--transition-default);
+}
+
+.transition-all {
+  transition: all var(--transition-default);
+}
+
+/* ── Reduced Motion Override ───────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-in,
+  .animate-fade-in-up,
+  .animate-fade-in-down,
+  .animate-fade-in-scale,
+  .animate-slide-in-right,
+  .animate-wave,
+  .animate-pulse,
+  .animate-sparkle,
+  .animate-badge-pop,
+  .animate-counter,
+  .animate-spin {
+    animation: none !important;
+  }
+
+  .hover-lift:hover,
+  .hover-scale:hover {
+    transform: none !important;
+  }
+
+  .transition-colors,
+  .transition-shadow,
+  .transition-transform,
+  .transition-all {
+    transition: none !important;
+  }
+}
